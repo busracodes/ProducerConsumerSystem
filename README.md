@@ -27,7 +27,7 @@ A console implementation of the classic Producer–Consumer problem using semaph
 ├── Consumer.java       # consumer thread
 ├── Main.java           # creates the buffer, starts the threads
 └── README.md
-└──Dashboard.java       # an ASCII dashboard to follow operations from consumer and producer   
+└── Dashboard.java       # an ASCII dashboard to follow operations from consumer, producer and also shows the state of the buffer  
 
 ```
 
@@ -90,7 +90,7 @@ You should see the dashboard update as items are produced and consumed, and the 
 | Büşra | `Producer.java,Dashboard` |
 | Yalda | `Consumer.java` |
 | Yağmur | `SharedBuffer.java`|
-
+| All  | `Main.java` |
 ## Course
 
 Operating Systems, Doğuş University
