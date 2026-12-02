@@ -85,7 +85,7 @@ You should see the dashboard update as items are produced and consumed, and the 
 
 | Member | Module |
 |--------|----------------|
-| Büşra | `Producer.java` |
+| Büşra | `Producer.java,Dashboard` |
 | Yalda | `Consumer.java` |
 | Yağmur | `SharedBuffer.java`|
 
