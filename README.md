@@ -10,7 +10,7 @@ A console implementation of the classic Producer–Consumer problem using semaph
 
 - A **Producer** thread creates items and puts them into a shared bounded buffer.
 - A **Consumer** thread takes items out of the buffer.
-- Synchronization uses three semaphores:
+- Synchronization uses three semaphores inside `SharedBuffer.java` (with capacity > 0 validation and `finally` lock releases):
   - `emptySlots`: counts free slots (starts at the buffer capacity)
   - `fullSlots`: counts filled slots (starts at 0)
   - `mutex`: makes sure only one thread touches the buffer at a time
@@ -21,14 +21,13 @@ A console implementation of the classic Producer–Consumer problem using semaph
 ## Project structure
 
 ```
-.
+ProducerConsumerSystem/
 ├── SharedBuffer.java   # bounded buffer + semaphores
 ├── Producer.java       # producer thread
 ├── Consumer.java       # consumer thread
+├── Dashboard.java      # an ASCII dashboard to follow operations from consumer, producer and also shows the state of the buffer
 ├── Main.java           # creates the buffer, starts the threads
 └── README.md
-└── Dashboard.java      # an ASCII dashboard to follow operations from consumer, producer and also shows the state of the buffer  
-
 ```
 
 ## Requirements
@@ -44,7 +43,7 @@ It shows:
 - **Producer / Consumer:** current status (producing, waiting, processing, done) and a progress bar
 - **Recent events:** last 6 actions, with the thread names
 
-All prints go through one `synchronized` object, so lines never come out of order.
+All prints go through `synchronized` methods, so lines never come out of order.
 
 Run it in a real terminal (cmd, PowerShell, Terminal) to get the live refresh. In an IDE console it prints a new block on each update instead.
 
@@ -69,16 +68,16 @@ Run it in a real terminal (cmd, PowerShell, Terminal) to get the live refresh. I
 
 ## Compile
 
-From the project folder:
+From the parent folder containing `ProducerConsumerSystem`:
 
 ```bash
-javac *.java
+javac ProducerConsumerSystem/*.java
 ```
 
 ## Run
 
 ```bash
-java Main
+java ProducerConsumerSystem.Main
 ```
 
 You should see the dashboard update as items are produced and consumed, and the program exits once all 10 items have been consumed.
@@ -87,10 +86,11 @@ You should see the dashboard update as items are produced and consumed, and the 
 
 | Member | Module |
 |--------|----------------|
-| Büşra | `Producer.java,Dashboard` |
+| Büşra | `Producer.java, Dashboard.java` |
 | Yalda | `Consumer.java` |
 | Yağmur | `SharedBuffer.java`|
 | All  | `Main.java` |
+
 ## Course
 
 Operating Systems, Doğuş University
