@@ -12,6 +12,9 @@ public class SharedBuffer {
     private final Semaphore mutex = new Semaphore(1);
 
     public SharedBuffer(int capacity) {
+        if (capacity <= 0) {
+            throw new IllegalArgumentException("Capacity must be greater than 0");
+        }
         this.capacity = capacity;
         this.emptySlots = new Semaphore(capacity);
     }
@@ -19,18 +22,23 @@ public class SharedBuffer {
     public void put(int item) throws InterruptedException {
         emptySlots.acquire(); // wait if buffer is full
         mutex.acquire();
-        queue.add(item);
-        mutex.release();
-        fullSlots.release();
+        try {
+            queue.add(item);
+        } finally {
+            mutex.release();
+            fullSlots.release();
+        }
     }
 
     public int take() throws InterruptedException {
         fullSlots.acquire(); // wait if buffer is empty
         mutex.acquire();
-        int item = queue.remove();
-        mutex.release();
-        emptySlots.release();
-        return item;
+        try {
+            return queue.remove();
+        } finally {
+            mutex.release();
+            emptySlots.release();
+        }
     }
 
     public int size() throws InterruptedException {
