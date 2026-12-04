@@ -1,38 +1,35 @@
+// Consumer.java
 package ProducerConsumerSystem;
+
 import java.util.Random;
+
 public class Consumer implements Runnable {
     private final SharedBuffer buffer;
+    private final Dashboard dashboard;
     private final int totalItems;
     private final Random random = new Random();
-    public Consumer(SharedBuffer buffer, int totalItems) {
+
+    public Consumer(SharedBuffer buffer, Dashboard dashboard, int totalItems) {
         this.buffer = buffer;
+        this.dashboard = dashboard;
         this.totalItems = totalItems;
     }
+
     @Override
     public void run() {
         for (int i = 1; i <= totalItems; i++) {
             try {
-                int item = buffer.take();                  // blocks if empty
-                System.out.println("[Consumer] Consumed item " + item + " "
-                        + bar(buffer.size(), buffer.capacity())
-                        + " | consumed: " + i + "/" + totalItems);
-    Thread.sleep(300 + random.nextInt(800));   // simulate 
-processing time
+                dashboard.consumerStatus("WAITING (buffer empty?)");
+                int item = buffer.take();
+                dashboard.onConsumed(item);
+                dashboard.consumerStatus("PROCESSING item " + item);
+                Thread.sleep(300 + random.nextInt(800));
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
-                System.out.println("[Consumer] Interrupted, stopping.");
+                dashboard.consumerStatus("INTERRUPTED");
                 return;
             }
         }
-        System.out.println("[Consumer] Done, all " + totalItems + " items 
-consumed.");
-    }
-    private static String bar(int size, int capacity) {
-        StringBuilder sb = new StringBuilder("[");
-        for (int i = 0; i < capacity; i++) {
-            sb.append(i < size ? "#" : "-");
-        }
-        return sb.append("] 
-").append(size).append("/").append(capacity).toString();
+        dashboard.consumerStatus("DONE");
     }
 }
